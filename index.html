@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopIQ — India's Own Marketplace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>">
+</head>
+<body>
+
+  <!-- Fixed loader overlay -->
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container"></div>
+
+  <!-- Header (hidden on auth pages) -->
+  <div id="header-wrap">
+    <header id="header"></header>
+  </div>
+
+  <!-- Page content renders here -->
+  <div id="app"></div>
+
+  <!-- ── Scripts (order matters) ─────────────────────────── -->
+  <script src="js/db.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/product-detail.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/admin.js"></script>
+
+  <script>
+    // ── Bootstrap ─────────────────────────────────────────────
+    DB.init();      // seed localStorage if empty
+    loadCart();     // load cart from localStorage
+    renderHeader(); // draw header
+
+    // Start on login if not logged in, else home
+    const u = getUser();
+    navigate(u ? 'home' : 'login');
+  </script>
+</body>
+</html>
